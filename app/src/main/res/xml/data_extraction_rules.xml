@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Auto Backup and device-to-device transfer rules for Android 12+. Android 11
+   and below read backup_rules.xml instead, so any change here needs a matching
+   change there.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <!-- Primary SQLite database (books, shelves, quotes, bookmarks, queue, log, stats, achievements). -->
+        <include domain="file" path="databases/frogreader.db"/>
+        <include domain="file" path="databases/frogreader.db-wal"/>
+        <!-- DataStore Preferences: reader and app settings (including profile avatar). -->
+        <include domain="file" path="datastore/"/>
+        <!-- User-imported custom fonts. -->
+        <include domain="file" path="fonts/"/>
+
+        <exclude domain="file" path="databases/frogreader.db-shm"/>
+        <exclude domain="file" path="databases/frogreader.db-journal"/>
+        <exclude domain="file" path="databases/frogreader.db.pre_restore_bak"/>
+    </cloud-backup>
+
+    <device-transfer>
+        <include domain="file" path="databases/frogreader.db"/>
+        <include domain="file" path="databases/frogreader.db-wal"/>
+        <include domain="file" path="datastore/"/>
+        <include domain="file" path="books/"/>
+        <include domain="file" path="covers/"/>
+        <include domain="file" path="fonts/"/>
+
+        <exclude domain="file" path="databases/frogreader.db-shm"/>
+        <exclude domain="file" path="databases/frogreader.db-journal"/>
+        <exclude domain="file" path="databases/frogreader.db.pre_restore_bak"/>
+    </device-transfer>
+</data-extraction-rules>

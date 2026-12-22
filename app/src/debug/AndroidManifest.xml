@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application>
+        <service
+            android:name=".data.update.UpdateDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <receiver
+            android:name=".data.update.UpdateInstallReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".data.update.UpdateCleanupReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name="com.example.frogreader.debug.ReaderOpeningTestActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.reader_test"
+            android:theme="@style/Theme.FrogReader"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.example.frogreader.debug.PdfSelectionTestActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.pdf_selection_test"
+            android:theme="@style/Theme.FrogReader" />
+        <activity
+            android:name="com.example.frogreader.debug.PdfChromeTestActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.pdf_chrome_test"
+            android:theme="@style/Theme.FrogReader" />
+        <activity
+            android:name="com.example.frogreader.debug.PdfSinglePageTestActivity"
+            android:exported="false"
+            android:taskAffinity="${applicationId}.pdf_single_page_test"
+            android:theme="@style/Theme.FrogReader"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

@@ -1,0 +1,44 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/pdf-viewer/build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+.idea/
+.artifacts/
+.kotlin/
+.testbooks/
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+*.p12
+/signing.properties
+/keystore.properties
+/release-signing.properties
+
+# Developer and tooling scratch directories
+.agents/
+.codex/
+.vscode/
+.gemini/
+.claude/
+.aider*
+AGENTS.md
+
+# Local session notes and unpublished review evidence
+/docs/epub-engine-next-session.md
+
+# Rebuildable Rust outputs; Cargo.lock is checked in for reproducible builds.
+/rust/target/
