@@ -1,21 +1,20 @@
 <div align="center">
 
-# Frog Reader
+# Folio
 
-**A modern, offline e-book reader and reading tracker for Android.**
+**An Android ebook reader with online discovery and offline reading.**
 
 Built natively with **Kotlin**, **Jetpack Compose**, **Material 3**, and a custom **Rust** reading engine — fast, distraction-free, and free of accounts or cloud lock-in.
 
-[![Download](https://img.shields.io/badge/Download-BETA%204-2f7356?style=for-the-badge)](https://github.com/KNITIPKA/frog-reader/releases/tag/beta-4)
 [![Android](https://img.shields.io/badge/Android-9.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
-[![CI](https://img.shields.io/github/actions/workflow/status/KNITIPKA/frog-reader/ci.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/KNITIPKA/frog-reader/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/midhun956/Folio/ci.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/midhun956/Folio/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?style=for-the-badge)](LICENSE)
 <br />
 [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Rust](https://img.shields.io/badge/Rust-CE422B?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 
-[Changelog](CHANGELOG.md) · [All Releases](https://github.com/KNITIPKA/frog-reader/releases) · [Report a Bug](https://github.com/KNITIPKA/frog-reader/issues)
+[Changelog](CHANGELOG.md) · [All Releases](https://github.com/midhun956/Folio/releases) · [Report a Bug](https://github.com/midhun956/Folio/issues)
 
 </div>
 
@@ -29,7 +28,13 @@ Built natively with **Kotlin**, **Jetpack Compose**, **Material 3**, and a custo
 
 ---
 
-## Why Frog Reader
+## Discover
+
+Open the compass in Library to search online. Choose **Read now** for an available EPUB or PDF to import it into the local library. Manage catalogs, privacy and search order under **Settings → Discover**.
+
+See the [architecture and build guide](docs/discover.md) and [provider integration guide](docs/providers.md). Folio is based on [FrogReader](https://github.com/KNITIPKA/frog-reader/tree/9666612), with its native reader and offline library.
+
+## Why Folio
 
 **Modern Material 3 UI**<br />
 Clean, cover-first library with chapter progress, **Light / Beige / Midnight** themes with optional Material You dynamic colors, and switchable **Floating** or **Classic** reader controls.
@@ -81,8 +86,8 @@ No accounts, ads, or telemetry. Export full backups (with book files) or lightwe
 * **rustup** (`frogreader-core` is compiled natively via Rust)
 
 ```sh
-git clone [https://github.com/KNITIPKA/frog-reader.git](https://github.com/KNITIPKA/frog-reader.git)
-cd frog-reader
+git clone https://github.com/midhun956/Folio.git folio
+cd folio
 rustup show
 cargo install cargo-ndk --version 4.1.2 --locked
 ./gradlew test :app:assembleDebug
@@ -98,7 +103,7 @@ Engine internals, benchmarks, and release signing are documented in [rust/README
 > Reporting a crash or broken layout? Go to <kbd>Settings</kbd> → <kbd>About</kbd> → <kbd>Copy diagnostic info</kbd> and attach it to your report (along with a sample file if possible).
 
 <p align="center">
-  <a href="https://github.com/KNITIPKA/frog-reader/issues"><img src="https://img.shields.io/badge/GitHub-Issues-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
+  <a href="https://github.com/midhun956/Folio/issues"><img src="https://img.shields.io/badge/GitHub-Issues-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Issues" /></a>
   <a href="https://t.me/knitipka"><img src="https://img.shields.io/badge/Telegram-@knitipka-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
   <a href="https://signal.me/#eu/gXfCfTAgdX8qNuAaZ-L3ozxFAJ0qb1ObkD9t2TNTVr6iPYYMhVVOSrXw-5pjdEjb"><img src="https://img.shields.io/badge/Signal-Message-3A76F0?style=for-the-badge&logo=signal&logoColor=white" alt="Signal" /></a>
   <a href="mailto:knitipka@proton.me"><img src="https://img.shields.io/badge/Email-Proton-6D4AFF?style=for-the-badge&logo=protonmail&logoColor=white" alt="Email" /></a>

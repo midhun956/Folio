@@ -90,6 +90,9 @@ https://github.com/coil-kt/coil
 AndroidSVG — Apache License 2.0. Copyright 2013 Paul LeBeau.
 https://github.com/BigBadaboom/androidsvg
 
+OkHttp 4.12.0 — Apache License 2.0. Copyright Square, Inc.
+https://github.com/square/okhttp
+
 Okio — Apache License 2.0. Copyright Square, Inc.
 https://github.com/square/okio
 

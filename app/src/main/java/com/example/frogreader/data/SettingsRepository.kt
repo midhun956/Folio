@@ -1,6 +1,8 @@
 package com.example.frogreader.data
 
 import android.content.Context
+import com.example.frogreader.data.online.OnlineSettings
+import com.example.frogreader.data.online.History
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import androidx.datastore.core.DataMigration
@@ -313,6 +315,28 @@ class SettingsRepository(
     private val context: Context,
     private val preferences: DataStore<Preferences> = context.settingsDataStore,
 ) {
+
+    private val onlineKey = stringPreferencesKey("discover_sources")
+    private val historyKey = stringPreferencesKey("discover_history")
+
+    internal val onlineSettings get() = recoveredPreferences.map { prefs ->
+        prefs[onlineKey]?.let { restoreJson.decodeFromString<OnlineSettings>(it) } ?: OnlineSettings()
+    }
+
+    internal suspend fun saveOnlineSettings(value: OnlineSettings) {
+        preferences.edit { it[onlineKey] = restoreJson.encodeToString(value) }
+    }
+
+    internal val discoverHistory get() = recoveredPreferences.map { prefs ->
+        prefs[historyKey]?.let { restoreJson.decodeFromString<History>(it) } ?: History()
+    }
+
+    internal suspend fun editDiscoverHistory(change: (History) -> History) {
+        preferences.edit { prefs ->
+            val history = prefs[historyKey]?.let { restoreJson.decodeFromString<History>(it) } ?: History()
+            prefs[historyKey] = restoreJson.encodeToString(change(history))
+        }
+    }
 
     private val restoreSettingsMutex = Mutex()
     @Volatile private var restoreRecoveryChecked = false

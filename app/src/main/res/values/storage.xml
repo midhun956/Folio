@@ -5,7 +5,7 @@
     <string name="settings_storage_summary_with_cache">%1$s · %2$s cache</string>
     <string name="settings_storage_summary_total_only">%1$s used</string>
 
-    <string name="storage_hero_label">Used by FrogReader</string>
+    <string name="storage_hero_label">Used by Folio</string>
     <string name="storage_measuring">Calculating storage…</string>
     <string name="storage_empty_summary">No books stored yet</string>
     <string name="storage_summary_books_and_cache">%1$s · %2$s cache</string>

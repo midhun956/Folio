@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="welcome_title">Welcome to\nFrog Reader</string>
+    <string name="welcome_title">Welcome to\nFolio</string>
     <string name="welcome_subtitle">Choose a few preferences to get started. You can change everything later in Settings.</string>
     <string name="welcome_controls_title">Reading controls</string>
     <string name="welcome_controls_subtitle">Choose your reader layout</string>
-    <string name="welcome_startup_subtitle">Where Frog Reader starts</string>
+    <string name="welcome_startup_subtitle">Where Folio starts</string>
     <string name="welcome_theme_title">Theme</string>
     <string name="welcome_theme_subtitle">Choose the look of your library</string>
     <string name="welcome_continue">Continue</string>

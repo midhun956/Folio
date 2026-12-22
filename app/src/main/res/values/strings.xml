@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Frog Reader</string>
+    <string name="app_name">Folio</string>
 
     <!-- Library screen -->
     <string name="library_empty_title">No books yet</string>
@@ -344,8 +344,8 @@
     <string name="app_lock_title">Lock app with fingerprint</string>
     <string name="app_lock_subtitle">Require unlock every time you open the app</string>
     <string name="app_lock_unavailable">Set up a fingerprint or screen lock on this device first</string>
-    <string name="lock_prompt_title">Unlock Frog Reader</string>
-    <string name="lock_locked_title">Frog Reader is locked</string>
+    <string name="lock_prompt_title">Unlock Folio</string>
+    <string name="lock_locked_title">Folio is locked</string>
     <string name="lock_unlock">Unlock</string>
 
     <!-- Redesigned settings hub and sub-pages -->
@@ -373,9 +373,9 @@
     <string name="settings_about_licenses">Licences</string>
     <string name="settings_about_view_license">View GPLv3 licence</string>
     <string name="settings_about_view_third_party">View third-party notices</string>
-    <string name="settings_about_license_app">FrogReader (GPLv3)</string>
+    <string name="settings_about_license_app">Folio (GPLv3)</string>
     <string name="settings_about_license_third_party">Third-party notices</string>
-    <string name="settings_about_license_notice">Copyright © 2026 KNITIPKA. FrogReader is free software: you may redistribute and modify it under version 3 of the GNU General Public License (GPL-3.0-only). It comes with absolutely no warranty. The full licence is below; source code is available from the GitHub project.</string>
+    <string name="settings_about_license_notice">Based on FrogReader, copyright © 2026 KNITIPKA. Folio is free software. You may redistribute and modify it under version 3 of the GNU General Public License (GPL-3.0-only). It comes with absolutely no warranty. The full licence is below; source code is available from the GitHub project.</string>
     <string name="settings_about_license_failed">Could not load the licence text. Full licences are available in the GitHub repository.</string>
     <string name="settings_about_intro">Private, offline reading. No account required.</string>
     <string name="settings_about_support">Support</string>
@@ -383,7 +383,7 @@
     <string name="settings_about_signal">Signal</string>
     <string name="settings_about_email">Email</string>
     <string name="settings_about_email_subtitle">Questions and feedback</string>
-    <string name="settings_about_email_subject">FrogReader feedback</string>
+    <string name="settings_about_email_subject">Folio feedback</string>
     <string name="settings_about_diagnostics">Copy diagnostic info</string>
     <string name="settings_about_diagnostics_subtitle">Device, book &amp; reading settings</string>
     <string name="settings_about_diagnostics_copied">Diagnostic info copied</string>
@@ -420,17 +420,17 @@
     <string name="settings_auto_hide_return">Auto-hide the return button</string>
     <string name="settings_auto_hide_return_subtitle">Forget the previous page 15 seconds after a jump, even with controls hidden. Accessibility settings may extend this time.</string>
     <string name="settings_startup_title">On opening the app</string>
-    <string name="settings_startup_subtitle">Where FrogReader starts</string>
+    <string name="settings_startup_subtitle">Where Folio starts</string>
     <string name="settings_startup_last_book">Last book</string>
     <string name="settings_reading_helper">Page colour, font and margins stay where they are — in the reader’s own sheet.</string>
 
     <string name="settings_app_lock_section">App lock</string>
     <string name="settings_lock_delay_title">Ask for unlock</string>
-    <string name="settings_lock_delay_subtitle">After you switch away from FrogReader</string>
+    <string name="settings_lock_delay_subtitle">After you switch away from Folio</string>
     <string name="settings_lock_delay_immediate_short">At once</string>
     <string name="settings_lock_delay_one_minute_short">1 min</string>
     <string name="settings_lock_delay_fifteen_minutes_short">15 min</string>
-    <string name="settings_privacy_helper">Unlock uses the fingerprint or screen lock already set up on this device. FrogReader has no account and sends nothing anywhere.</string>
+    <string name="settings_privacy_helper">Unlock uses the fingerprint or screen lock already set up on this device. Folio needs no account. Manage optional online catalogs in Discover settings.</string>
 
     <string name="backup_include_now_section">Back up now includes</string>
     <string name="backup_automatic_data_only_helper">Automatic backups always use Data only, avoiding large background transfers.</string>
@@ -463,7 +463,7 @@
     <!-- Widget -->
     <string name="widget_label">Continue reading</string>
     <string name="widget_description">Jump back into your current book</string>
-    <string name="widget_empty">No books yet — tap to open Frog Reader</string>
+    <string name="widget_empty">No books yet — tap to open Folio</string>
     <string name="widget_percent">%1$d%% read</string>
 
     <!-- Navigation & Tracker -->
@@ -529,7 +529,7 @@
     <string name="scan_state_failed">Couldn\'t read this file</string>
     <string name="scan_retry">Try again</string>
     <string name="scan_empty">No books in this folder</string>
-    <string name="scan_empty_hint">Frog Reader looks for EPUB, FB2, MOBI, PDF, TXT and Markdown files, including in subfolders.</string>
+    <string name="scan_empty_hint">Folio looks for EPUB, FB2, MOBI, PDF, TXT and Markdown files, including in subfolders.</string>
     <string name="scan_empty_search">No matching books</string>
     <string name="scan_access_lost">Lost access to this folder</string>
     <string name="scan_access_lost_hint">Pick it again to carry on.</string>
@@ -557,7 +557,7 @@
     <string name="metadata_try_again_hint">Try again, or open the error details.</string>
     <string name="metadata_restore_cover">Restore cover</string>
     <string name="metadata_remove_cover">Remove cover</string>
-    <string name="metadata_file_hint">Changes are written into the book file stored in FrogReader. Export a copy to use it elsewhere; your original import stays unchanged.</string>
+    <string name="metadata_file_hint">Changes are written into the book file stored in Folio. Export a copy to use it elsewhere; your original import stays unchanged.</string>
     <string name="metadata_basics">The book</string>
     <string name="metadata_authors">Authors</string>
     <string name="metadata_title_required">A title is required.</string>
@@ -569,7 +569,7 @@
     <string name="metadata_series_number">Number in series</string>
     <string name="metadata_series_hint">Optional; enter a series name first. Decimals such as 1.5 are allowed.</string>
     <string name="metadata_year_hint">Enter a four-digit year.</string>
-    <string name="metadata_mobi_hint">MOBI / AZW3 stores series and translators in an embedded extension. FrogReader reads these fields; other readers may not display them.</string>
+    <string name="metadata_mobi_hint">MOBI / AZW3 stores series and translators in an embedded extension. Folio reads these fields; other readers may not display them.</string>
     <string name="metadata_save_file">Save to book</string>
     <string name="metadata_saving">Working…</string>
     <string name="metadata_saved">Saved in the book file</string>

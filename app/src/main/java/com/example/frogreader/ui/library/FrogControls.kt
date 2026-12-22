@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -93,6 +94,7 @@ internal fun FrogHeaderContent(
     onSearchClick: (() -> Unit)? = null,
     controlColor: Color? = null,
     settingsHasBadge: Boolean = false,
+    onDiscover: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -114,6 +116,12 @@ internal fun FrogHeaderContent(
                 onClick = onSearchClick,
                 containerColor = controlColor,
                 modifier = Modifier.weight(1f),
+            )
+            if (onDiscover != null) GlassIconButton(
+                icon = Icons.Rounded.Explore,
+                contentDescription = "Discover books",
+                onClick = onDiscover,
+                containerColor = controlColor,
             )
             GlassIconButton(
                 icon = Icons.Rounded.Settings,

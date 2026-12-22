@@ -26,12 +26,12 @@
     <string name="book_details_description_hint">Add a short summary or synopsis…</string>
     <string name="book_details_cover_changed">New cover</string>
     <string name="book_details_cover_removed">Cover removed</string>
-    <string name="book_details_personal_note">Personal — stored only in FrogReader</string>
+    <string name="book_details_personal_note">Personal — stored only in Folio</string>
     <string name="book_details_fix_fields">Fix highlighted fields to save</string>
     <string name="book_details_publication_more">Language, ISBN &amp; translators</string>
     <string name="book_details_embedded_count">Embedded metadata (%1$d)</string>
     <string name="book_details_saved_to_file">Changes save directly to your %1$s file</string>
-    <string name="book_details_saved_to_library">Changes save in your FrogReader library</string>
+    <string name="book_details_saved_to_library">Changes save in your Folio library</string>
     <string name="book_details_series_number_short">Book #</string>
     <string name="reading_log_set_rating">Rate %1$s out of 5 stars</string>
     <string name="reading_log_source">Read in</string>

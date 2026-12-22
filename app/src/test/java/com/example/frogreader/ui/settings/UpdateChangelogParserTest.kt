@@ -112,7 +112,10 @@ class UpdateChangelogParserTest {
         val previous = Locale.getDefault()
         Locale.setDefault(Locale.forLanguageTag("uk"))
         try {
-            val formattedDate = formatReleaseDate("2026-12-02T18:30:00Z")
+            // Keep the calendar date fixed in the device zone. The test varies only the locale.
+            val localNoon = java.time.LocalDate.of(2026, 12, 2).atTime(12, 0)
+                .atZone(java.time.ZoneId.systemDefault()).toInstant()
+            val formattedDate = formatReleaseDate(localNoon.toString())
             assertEquals("Dec 2, 2026", formattedDate)
 
             assertEquals("152 MB", formatUpdateBytes(151_821_711L))

@@ -127,7 +127,7 @@ internal fun formatAppDiagnosticInfo(data: AboutDiagnosticData): String = buildS
     val appearance = data.appSettings
     val settings = diagnosticReaderSettings(book)
     val snapshot = data.readerSnapshot?.takeIf { it.bookId == book?.id }
-    appendLine("FrogReader diagnostic report")
+    appendLine("Folio diagnostic report")
     appendLine("Report schema: 1")
     line("Collected at (UTC)", timestamp(data.collectedAtMillis))
     appendLine()

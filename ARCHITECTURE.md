@@ -1,4 +1,6 @@
-# FrogReader Architecture Guide 🐸📖
+# Folio architecture
+
+See [Discover and downloads](docs/discover.md) for networking, provider routing, integrity checks and offline import. The inherited notes below predate the Room migration. The current app uses SQLite, targets API 36 and requires API 28 or newer.
 
 ## 1. System Overview
 

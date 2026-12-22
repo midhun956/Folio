@@ -2,6 +2,10 @@ package com.example.frogreader.data
 
 import android.content.Context
 import android.net.Uri
+import com.example.frogreader.data.online.Acquisition
+import com.example.frogreader.data.online.Format
+import com.example.frogreader.data.online.download.FileValidator
+import com.example.frogreader.data.online.download.importVerified
 import com.example.frogreader.data.backup.BackupArchive
 import com.example.frogreader.data.db.DatabaseManager
 import com.example.frogreader.data.metadata.BookMetadataWriter
@@ -177,6 +181,16 @@ class PdfImportTest {
                 }
             }
         }
+    }
+
+    @Test fun `validated PDF part imports and reopens as the same library book`() = runTest {
+        val source = temp.newFile("pdf.part").apply { writeBytes(pdfBytes) }
+        FileValidator.verify(source, Acquisition(Format.PDF, "https://example.org/file"))
+        val repo = repository(source)
+        val book = repo.importVerified(uri, Format.PDF)
+        assertEquals(book.id, repo.importVerified(uri, Format.PDF).id)
+        assertArrayEquals(pdfBytes, repo.bookFileFor(book)!!.readBytes())
+        assertEquals(BookFormat.PDF, repository(source).bookById(book.id)!!.format)
     }
 
     @Test fun `PDF import uses bytes for detection and preserves filename title and source`() = runTest {

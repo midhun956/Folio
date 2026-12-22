@@ -1,6 +1,10 @@
 package com.example.frogreader.data
 
 import android.net.Uri
+import com.example.frogreader.data.online.Acquisition
+import com.example.frogreader.data.online.Format
+import com.example.frogreader.data.online.download.FileValidator
+import com.example.frogreader.data.online.download.importVerified
 import com.example.frogreader.data.model.Book
 import com.example.frogreader.data.model.BookFormat
 import com.example.frogreader.data.model.Quote
@@ -105,6 +109,49 @@ class BookRepositoryImportTest {
     }
 
     // ------------------------------------------------------------- staging
+    @Test
+    fun `verified EPUB with and without container imports once and remains readable offline`() = runTest {
+        for (container in listOf(true, false)) {
+            picked = File(testDir, "book.part")
+            java.util.zip.ZipOutputStream(picked.outputStream()).use { zip ->
+                fun entry(name: String, body: String) {
+                    zip.putNextEntry(java.util.zip.ZipEntry(name))
+                    zip.write(body.toByteArray())
+                    zip.closeEntry()
+                }
+                entry("mimetype", "application/epub+zip")
+                if (container) entry("META-INF/container.xml", """
+                    <container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0">
+                    <rootfiles><rootfile full-path="OPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles>
+                    </container>
+                """.trimIndent())
+                entry("OPS/package.opf", """
+                    <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id">
+                    <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+                    <dc:identifier id="id">fixture</dc:identifier><dc:title>Fixture $container</dc:title>
+                    <dc:language>en</dc:language></metadata>
+                    <manifest><item id="c" href="one.xhtml" media-type="application/xhtml+xml"/></manifest>
+                    <spine><itemref idref="c"/></spine></package>
+                """.trimIndent())
+                entry("OPS/one.xhtml", """<html xmlns="http://www.w3.org/1999/xhtml"><head><title>One</title></head>
+                    <body><h1>One</h1><p>Offline reading.</p></body></html>""")
+            }
+            val repo = repository()
+            FileValidator.verify(picked, Acquisition(Format.EPUB, "https://example.org/test", picked.length()))
+            val imported = repo.importVerified(anyUri, Format.EPUB)
+            assertEquals("Fixture $container", imported.title)
+            repo.saveProgress(imported.id, ReadingProgress(fraction = 0.42f))
+            val again = repo.importVerified(anyUri, Format.EPUB)
+            assertEquals(imported.id, again.id)
+            assertTrue(picked.readBytes().contentEquals(repo.bookFileFor(again)!!.readBytes()))
+            picked.delete()
+            val offline = repository()
+            val book = offline.bookById(again.id)!!
+            assertEquals(0.42f, book.progress.fraction, 0.001f)
+            assertTrue(offline.loadContent(book).chapters.isNotEmpty())
+            assertTrue(stagingDir.listFiles().isNullOrEmpty())
+        }
+    }
 
     @Test
     fun `staging identifies the file without touching the library`() = runTest {

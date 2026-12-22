@@ -6,6 +6,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object LibraryRoute
 
+@Serializable
+data class DiscoverRoute(val settings: Boolean = false)
+
 /**
  * Kept alongside [TrackerRoute] and [StatsRoute], which are no longer reachable
  * from the UI: the second tab now leads to [ProfileRoute], and the tracker and

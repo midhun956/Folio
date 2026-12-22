@@ -35,7 +35,7 @@ OFL, reserve additional font names, or alter the third-party icon licence.
 | Kotlin standard library and kotlinx serialization/coroutines | Apache-2.0 | [Kotlin](https://github.com/JetBrains/kotlin), [kotlinx serialization](https://github.com/Kotlin/kotlinx.serialization), [kotlinx coroutines](https://github.com/Kotlin/kotlinx.coroutines) |
 | Coil | Apache-2.0 | [Coil](https://github.com/coil-kt/coil) |
 | AndroidSVG (used by Coil for SVG images) | Apache-2.0 | [AndroidSVG](https://github.com/BigBadaboom/androidsvg) |
-| Okio (Coil dependency) | Apache-2.0 | [Okio](https://github.com/square/okio) |
+| OkHttp 4.12.0 and Okio | Apache-2.0 | [OkHttp](https://github.com/square/okhttp), [Okio](https://github.com/square/okio) |
 | JetBrains annotations | Apache-2.0 | [Java annotations](https://github.com/JetBrains/java-annotations) |
 | Guava and failureaccess (AndroidX dependencies) | Apache-2.0 | [Guava](https://github.com/google/guava) |
 | AtomicFU | Apache-2.0 | [AtomicFU](https://github.com/Kotlin/kotlinx-atomicfu) |

@@ -18,7 +18,7 @@
     <string name="reading_log_external">Digital book</string>
     <string name="reading_log_partial_order_hint">Drag a handle to set the order within the same remembered month or year.</string>
     <string name="reading_log_period">Reading period</string>
-    <string name="reading_log_frogreader">FrogReader</string>
+    <string name="reading_log_frogreader">Folio</string>
     <string name="reading_log_finished">Finished</string>
     <string name="reading_log_in_progress">In progress</string>
     <string name="reading_log_abandoned">Abandoned</string>

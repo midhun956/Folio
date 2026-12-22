@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Storage
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -100,6 +101,7 @@ fun SettingsScreen(
     backupViewModel: BackupViewModel? = null,
     storageViewModel: StorageViewModel? = null,
     onOpenUpdates: (() -> Unit)? = null,
+    onDiscoverSettings: () -> Unit = {},
     updateSubtitle: String? = null,
     updateBadgeLabel: String? = null,
     updateBanner: (@Composable () -> Unit)? = null,
@@ -151,6 +153,7 @@ fun SettingsScreen(
                     onOpenStorage = { destination = SettingsDestination.STORAGE },
                     onOpenAbout = { showAbout = true },
                     onOpenUpdates = onOpenUpdates,
+                    onDiscoverSettings = onDiscoverSettings,
                     updateSubtitle = updateSubtitle,
                     updateBadgeLabel = updateBadgeLabel,
                     updateBanner = updateBanner,
@@ -253,6 +256,7 @@ internal fun SettingsEntryPage(
     storageBreakdown: StorageBreakdown? = null,
     onOpenStorage: () -> Unit = {},
     onOpenUpdates: (() -> Unit)? = null,
+    onDiscoverSettings: () -> Unit = {},
     updateSubtitle: String? = null,
     updateBadgeLabel: String? = null,
     updateBanner: (@Composable () -> Unit)? = null,
@@ -434,6 +438,13 @@ internal fun SettingsEntryPage(
         Spacer(Modifier.height(24.dp))
 
         SettingsCard {
+            SettingsNavigationRow(
+                icon = Icons.Rounded.Explore,
+                title = "Discover",
+                subtitle = "Online access, sources and search history",
+                onClick = onDiscoverSettings,
+            )
+            SettingsDivider()
             if (onOpenUpdates != null) {
                 SettingsNavigationRow(
                     icon = Icons.Rounded.SystemUpdate,

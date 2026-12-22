@@ -104,7 +104,10 @@ object BookParsers {
         if (header.size >= 2 && header[0] == 'P'.code.toByte() && header[1] == 'K'.code.toByte()) {
             ZipFile(source).use { zip ->
                 val budget = ArchiveResourceBudget(zip, limits)
-                if (zip.getEntry("META-INF/container.xml") != null) {
+                // Let the native package resolver recover a safe OPF when the container is missing.
+                if (zip.getEntry("META-INF/container.xml") != null || zip.entries().asSequence().any {
+                        !it.isDirectory && isSafeArchivePath(it.name) && it.name.endsWith(".opf", ignoreCase = true)
+                    }) {
                     val target = File(targetDir, "$id.epub")
                     moveFile(source, target)
                     return BookFormat.EPUB to target

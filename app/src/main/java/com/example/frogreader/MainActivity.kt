@@ -192,6 +192,8 @@ import com.example.frogreader.ui.library.welcomeCoverBooks
 import com.example.frogreader.ui.lock.LockScreen
 import com.example.frogreader.ui.lock.LockViewModel
 import com.example.frogreader.ui.nav.LibraryRoute
+import com.example.frogreader.ui.nav.DiscoverRoute
+import com.example.frogreader.ui.discover.DiscoverScreen
 import com.example.frogreader.ui.nav.NavTab
 import com.example.frogreader.ui.nav.TabSwitchController
 import com.example.frogreader.ui.nav.ReaderRoute
@@ -1070,6 +1072,13 @@ class MainActivity : ComponentActivity() {
                 predictivePopEnterTransition = { _ -> appPopEnter() },
                 predictivePopExitTransition = { _ -> appPopExit() },
             ) {
+                composable<DiscoverRoute> { entry ->
+                    DiscoverScreen(
+                        settingsOnly = entry.toRoute<DiscoverRoute>().settings,
+                        onBack = { navController.popBackStack() },
+                        onOpen = { navController.navigate(ReaderRoute(it)) },
+                    )
+                }
                 composable<LibraryRoute> {
                     // Keep beyondViewportPageCount = 0 until the user actually drags or
                     // switches tabs so background ProfileScreen composition never drops
@@ -1095,6 +1104,7 @@ class MainActivity : ComponentActivity() {
                     ) { page ->
                         when (page) {
                             0 -> LibraryScreen(
+                                onDiscover = { navController.navigate(DiscoverRoute()) },
                                 onDockVisible = { libraryDockVisible = it },
                                 onTabSwipeEnabled = { libraryTabSwipeEnabled = it },
                                 dockScrollEnabled = onTopLevel && onLibrary && !fabMenuExpanded,
@@ -1424,6 +1434,7 @@ class MainActivity : ComponentActivity() {
                         null
                     }
                     SettingsScreen(
+                        onDiscoverSettings = { navController.navigate(DiscoverRoute(settings = true)) },
                         onBack = { navController.popBackStack() },
                         onOpenUpdates = updates?.let { openUpdates },
                         updateSubtitle = updateSubtitle,

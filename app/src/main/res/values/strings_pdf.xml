@@ -1,6 +1,6 @@
 <resources>
     <string name="pdf_error_title">Couldn’t open PDF</string>
-    <string name="pdf_metadata_hint">PDF details and covers are saved in your FrogReader library and backups. Exporting the PDF keeps its original document bytes; it does not embed your library metadata or saved passages.</string>
+    <string name="pdf_metadata_hint">PDF details and covers are saved in your Folio library and backups. Exporting the PDF keeps its original document bytes; it does not embed your library metadata or saved passages.</string>
     <string name="pdf_opening_slow">This PDF is taking longer to render. The file may be very large or damaged. You can retry or return to the library.</string>
     <string name="pdf_error_message">The file may be damaged, unsupported, or unavailable. Your saved passages and reading history are safe. Try opening it again or attach another copy from the library.</string>
     <string name="pdf_text_unavailable">Text search is unavailable for this document.</string>

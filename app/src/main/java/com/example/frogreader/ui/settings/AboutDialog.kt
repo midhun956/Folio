@@ -100,11 +100,11 @@ private val supportLinks = listOf(
 private val projectLinks = listOf(
     AboutLink(
         R.string.settings_about_github, R.string.settings_about_github_subtitle,
-        "https://github.com/KNITIPKA/frog-reader", drawable = R.drawable.ic_about_github,
+        "https://github.com/midhun956/Folio", drawable = R.drawable.ic_about_github,
     ),
     AboutLink(
         R.string.settings_about_releases, R.string.settings_about_releases_subtitle,
-        "https://github.com/KNITIPKA/frog-reader/releases", materialIcon = Icons.Rounded.LocalOffer,
+        "https://github.com/midhun956/Folio/releases", materialIcon = Icons.Rounded.LocalOffer,
     ),
 )
 

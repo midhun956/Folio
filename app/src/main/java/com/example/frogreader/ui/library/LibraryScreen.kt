@@ -249,6 +249,7 @@ fun LibraryScreen(
     contentPadding: PaddingValues = PaddingValues(),
     onOpenBook: (Book) -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    onDiscover: () -> Unit = {},
     onEditBook: (Book) -> Unit = {},
     onBookInfo: (Book) -> Unit = {},
     /** Shared navigation and add button visibility, including library overlays. */
@@ -641,6 +642,7 @@ fun LibraryScreen(
                         query = query,
                         onQueryChange = viewModel::setQuery,
                         onOpenSettings = onOpenSettings,
+                        onDiscover = onDiscover,
                         settingsHasBadge = settingsHasBadge,
                         updateBanner = updateBanner,
                         heroBook = if (searching) null else heroBook,
@@ -1164,6 +1166,7 @@ private fun LibraryHeader(
     query: String,
     onQueryChange: (String) -> Unit,
     onOpenSettings: () -> Unit,
+    onDiscover: () -> Unit = {},
     heroBook: Book?,
     heroCover: java.io.File?,
     onOpenBook: (Book) -> Unit,
@@ -1183,6 +1186,7 @@ private fun LibraryHeader(
         onQueryChange = onQueryChange,
         searchHint = stringResource(R.string.library_search_hint),
         onOpenSettings = onOpenSettings,
+        onDiscover = onDiscover,
         settingsHasBadge = settingsHasBadge,
         modifier = modifier
             .clip(RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp))

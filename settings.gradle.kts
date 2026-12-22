@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Frog Reader"
+rootProject.name = "Folio"
 include(":app")
 include(":pdf-viewer")

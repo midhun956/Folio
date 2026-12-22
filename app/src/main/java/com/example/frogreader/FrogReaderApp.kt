@@ -36,6 +36,9 @@ import kotlinx.coroutines.launch
 class FrogReaderApp : Application(), SingletonImageLoader.Factory, Configuration.Provider {
     private val startupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    internal var googleBooksSessionKey = ""
+    internal val onlineClient by lazy { com.example.frogreader.data.online.network.NetworkClient(File(cacheDir, "discover")) }
+    internal val downloads by lazy { com.example.frogreader.data.online.download.BookDownloadManager(this) }
     val bookRepository: BookRepository by lazy { BookRepository(this, asyncInitialLoad = true) }
     val settingsRepository: SettingsRepository by lazy { SettingsRepository(this) }
     val statsRepository: StatsRepository by lazy { StatsRepository(this, asyncInitialLoad = true) }
